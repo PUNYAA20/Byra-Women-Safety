@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Suraksha · Women's Safety &amp; Empowerment Platform</title>
+  <meta name="description" content="Emergency SOS with live location, trusted contacts, community stories, crime-rate awareness, self-defence, legal rights and complaint guidance for women in India.">
+  <meta name="theme-color" content="#0b0a08">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' fill='%23e2c99e'/%3E%3Cpath d='M12 8v5M12 16h.01' stroke='%2314110c' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Decorative animated background -->
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <!-- Persistent banner shown while an emergency is active -->
+  <a id="emergency-bar" href="#/sos" hidden>
+    <span class="pulse-dot"></span> Emergency alert active — tap to manage
+  </a>
+
+  <div class="layout">
+    <aside id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#/">
+        <span class="brand-mark" data-icon="shield"></span>
+        <span class="brand-text"><strong>Suraksha</strong><small>Safety &amp; Empowerment</small></span>
+      </a>
+      <nav id="nav"></nav>
+      <div id="user-box"></div>
+      <div class="sidebar-foot">
+        <a class="hl-mini" href="tel:112"><span>112</span> Emergency</a>
+        <a class="hl-mini" href="tel:181"><span>181</span> Women Helpline</a>
+      </div>
+    </aside>
+    <div id="scrim"></div>
+
+    <div class="main-col">
+      <header class="topbar">
+        <button id="menu-btn" class="icon-btn only-mobile" aria-label="Open menu" data-icon="menu"></button>
+        <h1 id="page-title" class="topbar-title">Dashboard</h1>
+        <div class="topbar-actions">
+          <a class="btn sm danger-soft hide-xs" href="tel:112" data-icon="phone">Call 112</a>
+          <div id="top-auth"></div>
+          <button id="theme-btn" class="icon-btn" aria-label="Toggle theme"></button>
+          <button id="exit-btn" class="btn sm exit" title="Leave this site instantly (or press Esc twice)" data-icon="exit">Quick exit</button>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1"></main>
+
+      <footer class="site-foot">
+        <p><strong>In immediate danger, call 112.</strong> Suraksha helps you reach your trusted contacts quickly; it does not automatically contact the police.</p>
+        <p class="muted">Legal and safety information is for awareness only and is not legal advice. Crime statistics: NCRB, Crime in India 2022.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Floating SOS button (hidden on the SOS page itself) -->
+  <button id="fab-sos" aria-label="Emergency SOS">SOS</button>
+
+  <!-- SOS countdown overlay -->
+  <div id="countdown" hidden role="alertdialog" aria-modal="true" aria-labelledby="cd-title">
+    <span class="cd-wave"></span><span class="cd-wave w2"></span><span class="cd-wave w3"></span>
+    <div class="cd-inner">
+      <p class="cd-source"></p>
+      <h2 id="cd-title">Sending SOS alert in</h2>
+      <div class="cd-ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="cd-ring-bg"/><circle cx="60" cy="60" r="54" class="cd-ring-fg"/></svg>
+        <span class="cd-num">5</span>
+      </div>
+      <p>Your emergency contacts will receive your location.</p>
+      <div class="cd-actions">
+        <button class="btn light big" data-cd="cancel">Cancel</button>
+        <button class="btn danger-solid big" data-cd="now">Send now</button>
+      </div>
+      <p class="cd-hint">Press <kbd>Esc</kbd> to cancel</p>
+    </div>
+  </div>
+
+  <div id="toasts" aria-live="polite"></div>
+  <dialog id="modal"></dialog>
+
+  <!-- Third-party libraries (optional — the app degrades gracefully offline) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/sos.js"></script>
+  <script src="assets/js/views-emergency.js"></script>
+  <script src="assets/js/views-info.js"></script>
+  <script src="assets/js/views-auth.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

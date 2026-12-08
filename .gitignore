@@ -1,0 +1,50 @@
+# ---- App runtime data (accounts, password hashes, sessions, stories) ----
+# Created automatically by server.py. Never commit it: it holds user data.
+data/
+*.json.tmp
+
+# ---- Secrets / environment (Twilio keys, COOKIE_SECURE, etc.) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- Node (in case tooling is added later) ----
+node_modules/
+npm-debug.log*
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- Editors / IDEs ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---- OS files ----
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ---- Claude Code local settings ----
+.claude/settings.local.json
